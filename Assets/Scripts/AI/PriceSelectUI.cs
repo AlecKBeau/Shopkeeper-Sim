@@ -46,23 +46,6 @@ public class PriceSelectUI : MonoBehaviour
         BuildUI();
     }
 
-    private void Start()
-    {
-        if (ShopManager.Instance != null)
-        {
-            ShopManager.Instance.OnStatsChanged += RefreshStats;
-        }
-        RefreshStats();
-    }
-
-    private void OnDestroy()
-    {
-        if (ShopManager.Instance != null)
-        {
-            ShopManager.Instance.OnStatsChanged -= RefreshStats;
-        }
-    }
-
     private void Update()
     {
         if (CurrentCustomer == null)
@@ -286,12 +269,6 @@ public class PriceSelectUI : MonoBehaviour
 
     private void RefreshPrice() => priceText.text = $"${price}";
 
-    private void RefreshStats()
-    {
-        if (statsText == null || ShopManager.Instance == null) return;
-        statsText.text = $"${ShopManager.Instance.Money}   Reputation: {ShopManager.Instance.Reputation:0}%";
-    }
-
     private void SetButtonsEnabled(bool enabled)
     {
         waitingForReply = !enabled;
@@ -322,12 +299,6 @@ public class PriceSelectUI : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
         scaler.matchWidthOrHeight = 0.5f;
-
-        if (showStatsHud)
-        {
-            statsText = CreateText("Stats", canvasGO.transform, 32, TextAlignmentOptions.TopLeft);
-            SetRect(statsText.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -80), new Vector2(700, -20));
-        }
 
         panel = new GameObject("Price Panel", typeof(RectTransform), typeof(Image));
         panel.SetActive(false);
