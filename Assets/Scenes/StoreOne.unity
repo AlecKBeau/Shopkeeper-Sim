@@ -364,6 +364,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8217dd8966ae04cd2ba7fc78c50201e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopManager
+  HUD: {fileID: 479389523}
+  Reputation: 0
+  TotalEarned: 0
+  Money: 0
 --- !u!114 &64938319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -377,7 +381,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIServerClient
   serverUrl: http://127.0.0.1:8000
-  timeoutSeconds: 60
+  requestTimeoutSeconds: 10
+  reactionTimeoutSeconds: 15
 --- !u!4 &64938320
 Transform:
   m_ObjectHideFlags: 0
@@ -1079,6 +1084,7 @@ MonoBehaviour:
   dayDurationSeconds: 180
   moneyText: {fileID: 1546502433}
   startMoney: 0
+  currentSatisfaction: 0
 --- !u!1 &494220900
 GameObject:
   m_ObjectHideFlags: 0
@@ -3094,10 +3100,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerSpawner
   customerPrefab: {fileID: 0}
-  firstSpawnDelay: 2
-  spawnInterval: 25
-  maxCustomers: 1
   characterIds: []
+  currentLevel: 0
+  levels:
+  - maxCustomers: 1
+    patienceSeconds: 30
+    minSpawnDelay: 5
+    maxSpawnDelay: 10
+  - maxCustomers: 2
+    patienceSeconds: 30
+    minSpawnDelay: 5
+    maxSpawnDelay: 10
+  - maxCustomers: 3
+    patienceSeconds: 25
+    minSpawnDelay: 4
+    maxSpawnDelay: 8
   exitPoint: {fileID: 0}
   standAreaCenter: {x: -3, y: -3.5}
   standAreaSize: {x: 8, y: 2}

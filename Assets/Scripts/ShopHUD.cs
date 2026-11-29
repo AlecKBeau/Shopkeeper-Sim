@@ -18,14 +18,14 @@ public class ShopHUD : MonoBehaviour
 
     [Header("Money")]
     [SerializeField] private TextMeshProUGUI moneyText;
-    [SerializeField] private float startMoney = 0f;
+    [SerializeField] private int startMoney = 0;
 
     public event Action OnDayEnded;
 
-    private float currentSatisfaction;
+    public float currentSatisfaction;
     private float timeRemaining;
     private bool isTimerRunning = true;
-    private float currentMoney;
+    private int currentMoney;
 
     private void Awake()
     {
@@ -35,11 +35,11 @@ public class ShopHUD : MonoBehaviour
             return;
         }
         Instance = this;
+        currentSatisfaction = maxSatisfaction / 2;
     }
 
     private void Start()
     {
-        currentSatisfaction = maxSatisfaction / 2;
         timeRemaining = dayDurationSeconds;
         currentMoney = startMoney;
         UpdateSatisfactionUI();
@@ -98,13 +98,13 @@ public class ShopHUD : MonoBehaviour
         }
     }
 
-    public void ModifyMoney(float amount)
+    public void ModifyMoney(int amount)
     {
-        currentMoney = Mathf.Max(currentMoney + amount, 0f);
+        currentMoney = Mathf.Max(currentMoney + amount, 0);
         UpdateMoneyUI();
     }
 
-    public float GetMoney()
+    public int GetMoney()
     {
         return currentMoney;
     }

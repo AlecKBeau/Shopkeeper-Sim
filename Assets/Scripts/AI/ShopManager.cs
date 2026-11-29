@@ -6,6 +6,13 @@ using UnityEngine;
 public class ShopManager : MonoBehaviour
 {
     public static ShopManager Instance { get; private set; }
+    public ShopHUD HUD;
+
+    public event Action OnStatsChanged;
+
+    public float Reputation;
+    public int TotalEarned;
+    public int Money;
 
     private Shelf[] shelves;
 
@@ -23,6 +30,9 @@ public class ShopManager : MonoBehaviour
     private void Start()
     {
         shelves = FindObjectsByType<Shelf>();
+        TotalEarned = 0;
+        Money = 0;
+        Reputation = HUD.currentSatisfaction;
     }
 
     // Uses the current price if set, otherwise the base price
@@ -51,20 +61,24 @@ public class ShopManager : MonoBehaviour
 
     public void AddMoney(int amount)
     {
-        ShopHUD.Instance.ModifyMoney(amount);
+        HUD.ModifyMoney(amount);
+        TotalEarned += amount;
+        Money = HUD.GetMoney();
     }
 
     // Returns false and spends nothing if the player can't afford it
     public bool TrySpendMoney(int amount)
     {
-        if (ShopHUD.Instance.GetMoney() < amount) return false;
-        ShopHUD.Instance.ModifyMoney(-amount);
+        if (HUD.GetMoney() < amount) return false;
+        HUD.ModifyMoney(-amount);
+        Money = HUD.GetMoney();
         return true;
     }
 
     // Called when a customer leaves for any reason
     public void RecordCustomerExit(int moodChange)
     {
-        ShopHUD.Instance.ModifySatisfaction(moodChange);
+        HUD.ModifySatisfaction(moodChange);
+        Reputation = HUD.currentSatisfaction;
     }
 }

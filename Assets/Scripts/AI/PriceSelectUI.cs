@@ -14,7 +14,6 @@ public class PriceSelectUI : MonoBehaviour
 
     private const string OfflineWarning = "  <color=#E74C3C>(Ollama offline or slow - using backup lines)</color>";
 
-    [SerializeField] private bool showStatsHud = true;     // Money/reputation in the top-left corner
     [SerializeField] private float closeDelay = 2.5f;      // How long the reaction stays up after a sale/exit
     [SerializeField] private int maxPrice = 999;
 

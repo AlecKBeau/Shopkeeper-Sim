@@ -39,7 +39,6 @@ public class GameManager : MonoBehaviour
         }
         Instance = this;
 
-        gameObject.AddComponent<RoundTimerUI>().Init(this);
         gameObject.AddComponent<GameOverUI>().Init(this);
         MainMenuUI menu = gameObject.AddComponent<MainMenuUI>();
         menu.Init(this);
