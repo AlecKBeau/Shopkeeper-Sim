@@ -48,7 +48,6 @@ public class PlayerHandsUI : MonoBehaviour
         if (item != null && item.icon != null)
         {
             iconImage.sprite = item.icon;
-            iconImage.color = item.iconColor;
             iconImage.enabled = true;
             itemText.text = $"{item.name}";
             itemText.gameObject.SetActive(true);
