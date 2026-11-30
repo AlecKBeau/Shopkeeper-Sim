@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: supply crate
     originalName: 
-    pivot: {x: 0.47727275, y: -0.04255319}
+    pivot: {x: 0, y: 0.25}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 

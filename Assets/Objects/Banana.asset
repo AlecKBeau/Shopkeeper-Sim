@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4946386aacf1f164193904d1080f6530, type: 3}
+  m_Name: Banana
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemID: banana
+  itemName: Banana
+  icon: {fileID: 23137267985641651, guid: 9c6370a296d3c1d41bbd59631b74f1b5, type: 3}
+  isLarge: 0
+  basePrice: 2
+  currentPrice: 2

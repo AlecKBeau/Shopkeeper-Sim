@@ -11,12 +11,12 @@ TagManager:
   - 
   - Water
   - UI
+  - Interactable
+  - 
   - Floors
   - Walls
-  - 
-  - 
-  - 
-  - 
+  - Furniture
+  - Player
   - 
   - 
   - 
@@ -38,6 +38,12 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Floors
+    uniqueID: 3112997317
+    locked: 0
+  - name: Walls
+    uniqueID: 3219808849
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
