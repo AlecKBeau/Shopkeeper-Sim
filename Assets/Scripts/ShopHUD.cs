@@ -116,4 +116,13 @@ public class ShopHUD : MonoBehaviour
             moneyText.text = $"{currentMoney}$";
         }
     }
+
+    public void ApplyRoundRules(RoundRules rules)
+    {
+        if (rules == null) return;
+        dayDurationSeconds = rules.RoundSeconds;
+        timeRemaining = dayDurationSeconds;
+        isTimerRunning = true;
+        UpdateTimerUI();
+    }
 }

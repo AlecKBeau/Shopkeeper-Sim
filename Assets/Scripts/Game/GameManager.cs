@@ -77,6 +77,10 @@ public class GameManager : MonoBehaviour
         Round = new Round(difficulty.CreateRules());
         Round.Ended += OnRoundEnded;
         SendStatsToRound();
+        if (ShopHUD.Instance != null)
+        {
+            ShopHUD.Instance.ApplyRoundRules(Round.Rules);
+        }
 
         foreach (CustomerSpawner spawner in FindObjectsByType<CustomerSpawner>())
         {

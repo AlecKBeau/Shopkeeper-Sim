@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: towel
   itemName: Towel
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 0.95686275, g: 0.56078434, b: 0.69411767, a: 1}
+  icon: {fileID: -1315833834883207457, guid: 779ac295be17e2c429d753f88bbb52cc, type: 3}
   isLarge: 0
   basePrice: 8
   currentPrice: 8

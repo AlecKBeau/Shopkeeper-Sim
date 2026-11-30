@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: candle
   itemName: Candle
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 1, g: 0.9764706, b: 0.76862746, a: 1}
+  icon: {fileID: 485982007472830913, guid: cfb8c29a7095fb242887d405e8beec24, type: 3}
   isLarge: 0
   basePrice: 6
   currentPrice: 6

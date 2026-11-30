@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: cookie
   itemName: Cookie
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 0.6313726, g: 0.53333336, b: 0.49803922, a: 1}
+  icon: {fileID: -342867601158676930, guid: 21e055d9c72e56148bdc91dd5434ac20, type: 3}
   isLarge: 0
   basePrice: 2
   currentPrice: 2

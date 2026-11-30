@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: chipbag
   itemName: Chip Bag
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 1, g: 0.7019608, b: 0, a: 1}
+  icon: {fileID: -7673780727004778394, guid: ef7025d031d63c3418cfe68be95b7ff4, type: 3}
   isLarge: 0
   basePrice: 3
   currentPrice: 3

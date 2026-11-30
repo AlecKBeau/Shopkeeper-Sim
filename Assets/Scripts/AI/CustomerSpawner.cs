@@ -11,11 +11,14 @@ public class SpawnLevel
     public float maxSpawnDelay = 10f;
 }
 
-// Asks the AI server for a new customer whenever there's room in the shop, with a short gap between arrivals
+// Spawns up to 3 customers from 3 prefabs, routing the first left of the fruit stand
+// and additional customers right of the fruit stand into a left-to-right register line
 public class CustomerSpawner : MonoBehaviour
 {
+    private const int MaxRegisterLineSize = 3;
+
     [Header("Spawning")]
-    [SerializeField] private Customer customerPrefab;      // Optional - a placeholder square is used if empty
+    [SerializeField] private Customer[] customerPrefabs;     // Assign your 3 customer prefabs here
     [SerializeField] private string[] characterIds;        // Leave empty for random characters from the server
 
     [Header("Levels")]
@@ -27,40 +30,44 @@ public class CustomerSpawner : MonoBehaviour
         new SpawnLevel { maxCustomers = 3, patienceSeconds = 25f, minSpawnDelay = 4f, maxSpawnDelay = 8f },
     };
 
-    [Header("Positions")]
+    [Header("Door & Register Paths")]
     [SerializeField] private Transform exitPoint;          // Where customers enter/leave - defaults to this object
-    [SerializeField] private Vector2 standAreaCenter = new Vector2(0f, 2f); // Relative to this object
-    [SerializeField] private Vector2 standAreaSize = new Vector2(6f, 1.5f);
+    [SerializeField] private Transform[] leftOfStandWaypoints;
+    [SerializeField] private Transform[] rightOfStandWaypoints;
+    // Order these 3 transforms from LEFT to RIGHT along the cash register
+    [SerializeField] private Transform[] registerLineSlots;
 
     private readonly List<Customer> customers = new List<Customer>();
-    private float spawnTimer; // Starts at 0 so the first customer comes in as soon as the server is ready, then only counts down while there's room
+    private float spawnTimer;
     private bool serverReady;
     private bool waitingOnServer;
-    private float spawnRateMultiplier = 1f; // Set by the chosen difficulty - 3 means customers arrive 3x as often
-    private int maxCustomersOverride;       // Set by the chosen difficulty - 0 means use the level's maxCustomers
+    private float spawnRateMultiplier = 1f;
+    private int maxCustomersOverride;
 
-    public int MaxCustomers => maxCustomersOverride > 0 ? maxCustomersOverride : Level.maxCustomers;
+    public int MaxCustomers
+    {
+        get
+        {
+            int cap = maxCustomersOverride > 0 ? maxCustomersOverride : Level.maxCustomers;
+            return Mathf.Min(cap, MaxRegisterLineSize);
+        }
+    }
 
     public SpawnLevel Level => levels[Mathf.Clamp(currentLevel, 0, levels.Length - 1)];
 
-    // For a future level/day system
     public void SetLevel(int level) => currentLevel = Mathf.Clamp(level, 0, levels.Length - 1);
 
     public void SetSpawnRateMultiplier(float multiplier) => spawnRateMultiplier = multiplier > 0f ? multiplier : 1f;
 
-    // How many customers can be in the shop at once. 0 or less goes back to the level's own limit.
     public void SetMaxCustomers(int max) => maxCustomersOverride = Mathf.Max(0, max);
 
-    // Shortens the gap between customers: a 3x spawn rate turns a 9s gap into 3s
     public static float ScaleDelay(float delay, float multiplier) => multiplier > 0f ? delay / multiplier : delay;
 
-    // The countdown at the top of the screen builds itself, so no scene setup is needed
     private void Awake()
     {
         gameObject.AddComponent<PatienceClockUI>().Init(customers);
     }
 
-    // Check the server is up before spawning anyone
     private void Start()
     {
         if (AIServerClient.Instance == null)
@@ -72,7 +79,6 @@ public class CustomerSpawner : MonoBehaviour
         AIServerClient.Instance.CheckHealth(
             health =>
             {
-                // Clear customers left over from the last Play session, or they'd count as already in the shop
                 AIServerClient.Instance.ResetCustomers(() => serverReady = true);
                 if (!health.ollama_reachable) Debug.LogWarning("[AI] Server is up but can't reach Ollama - run `ollama serve`.");
                 else if (!health.model_installed) Debug.LogWarning($"[AI] Ollama model missing - run `ollama pull {health.model}`.");
@@ -84,8 +90,15 @@ public class CustomerSpawner : MonoBehaviour
     private void Update()
     {
         if (!serverReady || waitingOnServer) return;
+
+        int beforeCount = customers.Count;
         customers.RemoveAll(c => c == null);
-        if (customers.Count >= MaxCustomers) return; // Timer waits until someone has walked out
+        if (customers.Count != beforeCount)
+        {
+            ReassignLineSlots();
+        }
+
+        if (customers.Count >= MaxCustomers) return;
 
         spawnTimer -= Time.deltaTime;
         if (spawnTimer <= 0f) SpawnCustomer();
@@ -94,7 +107,7 @@ public class CustomerSpawner : MonoBehaviour
     private void SpawnCustomer()
     {
         string characterId = PickCharacterId();
-        if (characterId == null) // Everyone on the list is already in the shop
+        if (characterId == null)
         {
             ResetSpawnTimer();
             return;
@@ -106,26 +119,83 @@ public class CustomerSpawner : MonoBehaviour
             data =>
             {
                 waitingOnServer = false;
-                Vector3 exit = exitPoint != null ? exitPoint.position : transform.position;
-                Customer customer = customerPrefab != null
-                    ? Instantiate(customerPrefab, exit, Quaternion.identity)
-                    : CreatePlaceholderCustomer(exit);
-                customer.Init(data, RandomStandPosition(), exit, Level.patienceSeconds);
+                customers.RemoveAll(c => c == null);
+                if (customers.Count >= MaxCustomers)
+                {
+                    ResetSpawnTimer();
+                    return;
+                }
+
+                int lineIndex = customers.Count; // 0 = first customer, 1 = second, 2 = third
+                Vector3 doorPos = exitPoint != null ? exitPoint.position : transform.position;
+                List<Vector3> route = BuildRouteForSlot(lineIndex);
+
+                Customer prefabToUse = GetRandomCustomerPrefab();
+                Customer customer = prefabToUse != null
+                    ? Instantiate(prefabToUse, doorPos, Quaternion.identity)
+                    : CreatePlaceholderCustomer(doorPos);
+
+                customer.Init(data, route, doorPos, Level.patienceSeconds);
                 customers.Add(customer);
                 ResetSpawnTimer();
             },
             error =>
             {
                 waitingOnServer = false;
-                ResetSpawnTimer(); // Try again after the usual gap
+                ResetSpawnTimer();
                 Debug.LogWarning($"[AI] Couldn't spawn customer: {error}");
             });
+    }
+
+    // Slot 0 goes left of the fruit stand; slots 1 and 2 go right of the fruit stand into the line
+    private List<Vector3> BuildRouteForSlot(int slotIndex)
+    {
+        var route = new List<Vector3>();
+        Transform[] sidePath = slotIndex == 0 ? leftOfStandWaypoints : rightOfStandWaypoints;
+
+        if (sidePath != null)
+        {
+            foreach (Transform wp in sidePath)
+            {
+                if (wp != null) route.Add(wp.position);
+            }
+        }
+
+        if (registerLineSlots != null && slotIndex < registerLineSlots.Length && registerLineSlots[slotIndex] != null)
+        {
+            route.Add(registerLineSlots[slotIndex].position);
+        }
+
+        return route;
+    }
+
+    private void ReassignLineSlots()
+    {
+        for (int i = 0; i < customers.Count && i < MaxRegisterLineSize; i++)
+        {
+            if (customers[i] != null && !customers[i].IsLeaving)
+            {
+                customers[i].SetPath(BuildRouteForSlot(i));
+            }
+        }
+    }
+
+    private Customer GetRandomCustomerPrefab()
+    {
+        if (customerPrefabs == null || customerPrefabs.Length == 0) return null;
+
+        var valid = new List<Customer>();
+        foreach (Customer prefab in customerPrefabs)
+        {
+            if (prefab != null) valid.Add(prefab);
+        }
+
+        return valid.Count > 0 ? valid[Random.Range(0, valid.Count)] : null;
     }
 
     private void ResetSpawnTimer() =>
         spawnTimer = ScaleDelay(Random.Range(Level.minSpawnDelay, Level.maxSpawnDelay), spawnRateMultiplier);
 
-    // Picks from characterIds, skipping anyone already in the shop. "" lets the server pick, null means nobody on the list is free
     private string PickCharacterId()
     {
         if (characterIds == null || characterIds.Length == 0) return "";
@@ -138,15 +208,7 @@ public class CustomerSpawner : MonoBehaviour
         return available.Count > 0 ? available[Random.Range(0, available.Count)] : null;
     }
 
-    private Vector3 RandomStandPosition()
-    {
-        Vector2 offset = standAreaCenter + new Vector2(
-            Random.Range(-standAreaSize.x, standAreaSize.x) / 2f,
-            Random.Range(-standAreaSize.y, standAreaSize.y) / 2f);
-        return transform.position + (Vector3)offset;
-    }
-
-    // Coloured square on the Interactable layer, used until there's real customer art
+    // Coloured square on the Interactable layer, fallback if no prefabs are assigned
     private Customer CreatePlaceholderCustomer(Vector3 position)
     {
         var go = new GameObject("Customer");
@@ -157,7 +219,7 @@ public class CustomerSpawner : MonoBehaviour
         sr.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
         sr.sortingOrder = 5;
 
-        var col = go.AddComponent<BoxCollider2D>();
+        go.AddComponent<BoxCollider2D>();
         var colInteract = go.AddComponent<CircleCollider2D>();
         colInteract.isTrigger = true;
         colInteract.radius = 1.5f;
@@ -167,9 +229,37 @@ public class CustomerSpawner : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireCube(transform.position + (Vector3)standAreaCenter, standAreaSize);
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(exitPoint != null ? exitPoint.position : transform.position, 0.3f);
+        Vector3 door = exitPoint != null ? exitPoint.position : transform.position;
+        Gizmos.DrawWireSphere(door, 0.3f);
+
+        Gizmos.color = Color.cyan;
+        DrawPathGizmo(leftOfStandWaypoints, door);
+
+        Gizmos.color = Color.yellow;
+        DrawPathGizmo(rightOfStandWaypoints, door);
+
+        Gizmos.color = Color.magenta;
+        if (registerLineSlots != null)
+        {
+            for (int i = 0; i < registerLineSlots.Length; i++)
+            {
+                if (registerLineSlots[i] != null)
+                    Gizmos.DrawWireSphere(registerLineSlots[i].position, 0.25f);
+            }
+        }
+    }
+
+    private void DrawPathGizmo(Transform[] points, Vector3 start)
+    {
+        if (points == null || points.Length == 0) return;
+        Vector3 prev = start;
+        foreach (Transform t in points)
+        {
+            if (t == null) continue;
+            Gizmos.DrawLine(prev, t.position);
+            Gizmos.DrawWireSphere(t.position, 0.2f);
+            prev = t.position;
+        }
     }
 }
