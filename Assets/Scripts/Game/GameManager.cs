@@ -93,8 +93,7 @@ public class GameManager : MonoBehaviour
 
     private void SendStatsToRound()
     {
-        ShopManager shop = ShopManager.Instance;
-        if (Round != null && shop != null) Round.UpdateStats(shop.Reputation, shop.TotalEarned);
+        if (Round != null && ShopManager.Instance != null) Round.UpdateStats(ShopManager.Instance.Reputation, ShopManager.Instance.TotalEarned);
     }
 
     private void OnRoundEnded(Round round)
