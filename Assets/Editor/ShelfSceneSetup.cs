@@ -186,11 +186,6 @@ public static class ShelfSceneSetup
         var item = AssetDatabase.LoadAssetAtPath<ItemSO>(path);
         if (item != null)
         {
-            if (item.iconColor.a == 0f)
-            {
-                item.iconColor = def.color;
-                EditorUtility.SetDirty(item);
-            }
             return item;
         }
 
@@ -198,7 +193,6 @@ public static class ShelfSceneSetup
         item.itemID = def.name.Replace(" ", "").ToLowerInvariant();
         item.itemName = def.name;
         item.icon = placeholderIcon;
-        item.iconColor = def.color;
         item.isLarge = def.isLarge;
         item.basePrice = def.price;
         item.currentPrice = def.price;

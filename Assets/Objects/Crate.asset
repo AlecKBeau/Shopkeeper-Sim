@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: crate
   itemName: Crate
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 0.5529412, g: 0.43137255, b: 0.3882353, a: 1}
+  icon: {fileID: 5716210244262766632, guid: d59bcfce4a368324593e3371e47024ce, type: 3}
   isLarge: 1
   basePrice: 20
   currentPrice: 20

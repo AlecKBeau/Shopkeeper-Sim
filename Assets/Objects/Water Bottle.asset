@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: waterbottle
   itemName: Water Bottle
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 0.30980393, g: 0.7647059, b: 0.96862745, a: 1}
+  icon: {fileID: 6042931611047329723, guid: c90f43fa630b7c349855e0c16064ee8a, type: 3}
   isLarge: 0
   basePrice: 2
   currentPrice: 2

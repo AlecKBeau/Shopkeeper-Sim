@@ -1,20 +1,18 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
 
 // Tracks money and customer reputation, and tells the AI what the shop sells
 public class ShopManager : MonoBehaviour
 {
     public static ShopManager Instance { get; private set; }
+    public ShopHUD HUD;
 
-    [SerializeField] private int startingMoney = 0;
-    [SerializeField] private TextMeshProUGUI statsText; // Optional - shows money/reputation
-
-    public int Money { get; private set; }
-    public int TotalEarned { get; private set; } // Money made from sales this round - spending on supplies doesn't lower it
-    public float Reputation { get; private set; } = 50f; // Moves with how much each customer's mood changed during their visit
     public event Action OnStatsChanged;
+
+    public float Reputation;
+    public int TotalEarned;
+    public int Money;
 
     private Shelf[] shelves;
 
@@ -26,14 +24,15 @@ public class ShopManager : MonoBehaviour
             return;
         }
         Instance = this;
-        Money = startingMoney;
     }
 
     // Find all shelves in the scene and update stats text on startup
     private void Start()
     {
         shelves = FindObjectsByType<Shelf>();
-        RefreshUI();
+        TotalEarned = 0;
+        Money = 0;
+        Reputation = HUD.currentSatisfaction;
     }
 
     // Uses the current price if set, otherwise the base price
@@ -62,33 +61,27 @@ public class ShopManager : MonoBehaviour
 
     public void AddMoney(int amount)
     {
-        Money += amount;
-        if (amount > 0) TotalEarned += amount;
-        RefreshUI();
+        HUD.ModifyMoney(amount);
+        TotalEarned += amount;
+        Money = HUD.GetMoney();
+        OnStatsChanged?.Invoke();
     }
 
     // Returns false and spends nothing if the player can't afford it
     public bool TrySpendMoney(int amount)
     {
-        if (Money < amount) return false;
-        Money -= amount;
-        RefreshUI();
+        if (HUD.GetMoney() < amount) return false;
+        HUD.ModifyMoney(-amount);
+        Money = HUD.GetMoney();
+        OnStatsChanged?.Invoke();
         return true;
     }
 
     // Called when a customer leaves for any reason
     public void RecordCustomerExit(int moodChange)
     {
-        Reputation = Mathf.Clamp(Reputation + moodChange, 0f, 100f);
-        RefreshUI();
-    }
-
-    private void RefreshUI()
-    {
-        if (statsText != null)
-        {
-            statsText.text = $"${Money}   Reputation: {Reputation:0}%";
-        }
+        HUD.ModifySatisfaction(moodChange);
+        Reputation = HUD.currentSatisfaction;
         OnStatsChanged?.Invoke();
     }
 }

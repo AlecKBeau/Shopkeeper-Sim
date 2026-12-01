@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: sodacan
   itemName: Soda Can
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 0.84705883, g: 0.105882354, b: 0.3764706, a: 1}
+  icon: {fileID: 4366912064527195258, guid: efa55a2f82874424780bd92f768bc12f, type: 3}
   isLarge: 0
   basePrice: 3
   currentPrice: 3

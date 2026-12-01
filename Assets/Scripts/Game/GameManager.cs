@@ -39,7 +39,6 @@ public class GameManager : MonoBehaviour
         }
         Instance = this;
 
-        gameObject.AddComponent<RoundTimerUI>().Init(this);
         gameObject.AddComponent<GameOverUI>().Init(this);
         MainMenuUI menu = gameObject.AddComponent<MainMenuUI>();
         menu.Init(this);
@@ -78,6 +77,10 @@ public class GameManager : MonoBehaviour
         Round = new Round(difficulty.CreateRules());
         Round.Ended += OnRoundEnded;
         SendStatsToRound();
+        if (ShopHUD.Instance != null)
+        {
+            ShopHUD.Instance.ApplyRoundRules(Round.Rules);
+        }
 
         foreach (CustomerSpawner spawner in FindObjectsByType<CustomerSpawner>())
         {
@@ -90,8 +93,7 @@ public class GameManager : MonoBehaviour
 
     private void SendStatsToRound()
     {
-        ShopManager shop = ShopManager.Instance;
-        if (Round != null && shop != null) Round.UpdateStats(shop.Reputation, shop.TotalEarned);
+        if (Round != null && ShopManager.Instance != null) Round.UpdateStats(ShopManager.Instance.Reputation, ShopManager.Instance.TotalEarned);
     }
 
     private void OnRoundEnded(Round round)

@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemID: banana
   itemName: Banana
-  icon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
-  iconColor: {r: 0.99215686, g: 0.84705883, b: 0.20784314, a: 1}
+  icon: {fileID: 23137267985641651, guid: 9c6370a296d3c1d41bbd59631b74f1b5, type: 3}
   isLarge: 0
   basePrice: 2
   currentPrice: 2

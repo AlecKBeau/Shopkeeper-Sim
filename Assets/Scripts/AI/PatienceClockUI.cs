@@ -63,7 +63,7 @@ public class PatienceClockUI : MonoBehaviour
         clockText.raycastTarget = false;
         var rect = clockText.rectTransform;
         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
-        rect.offsetMin = new Vector2(-400, -80);
-        rect.offsetMax = new Vector2(400, -20);
+        rect.offsetMin = new Vector2(-400, -180);
+        rect.offsetMax = new Vector2(400, -120);
     }
 }
