@@ -64,6 +64,7 @@ public class ShopManager : MonoBehaviour
         HUD.ModifyMoney(amount);
         TotalEarned += amount;
         Money = HUD.GetMoney();
+        onStatsChanged?.Invoke();
     }
 
     // Returns false and spends nothing if the player can't afford it
@@ -72,6 +73,7 @@ public class ShopManager : MonoBehaviour
         if (HUD.GetMoney() < amount) return false;
         HUD.ModifyMoney(-amount);
         Money = HUD.GetMoney();
+        onStatsChanged?.Invoke();
         return true;
     }
 
@@ -80,5 +82,6 @@ public class ShopManager : MonoBehaviour
     {
         HUD.ModifySatisfaction(moodChange);
         Reputation = HUD.currentSatisfaction;
+        onStatsChanged?.Invoke();
     }
 }
