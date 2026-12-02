@@ -63,9 +63,7 @@ public class MainMenuUI : MonoBehaviour
 
     public static string LevelSummary(Difficulty level, Difficulty baseline)
     {
-        string pace = level.SpawnRateMultiplier == baseline.SpawnRateMultiplier
-            ? "Normal customer pace"
-            : $"Customers arrive {level.SpawnRateMultiplier / baseline.SpawnRateMultiplier:0.#}x faster";
+        string pace = $"A new customer every {level.SpawnDelaySeconds:0.#}s";
         string crowd = level.MaxCustomers == 1 ? "One customer at a time" : $"Up to {level.MaxCustomers} customers at once";
         return $"{Round.FormatTime(level.RoundSeconds)} timer\n" +
                $"Earn over ${level.WinMoney}\n" +

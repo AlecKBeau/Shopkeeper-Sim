@@ -28,7 +28,7 @@ public class MainMenuTextTests
         string summary = MainMenuUI.LevelSummary(Difficulty.Easy, Difficulty.Easy);
         StringAssert.Contains("3:00", summary);
         StringAssert.Contains("$50", summary);
-        StringAssert.Contains("Normal customer pace", summary);
+        StringAssert.Contains("A new customer every 5s", summary);
         StringAssert.Contains("One customer at a time", summary);
     }
 
@@ -38,7 +38,7 @@ public class MainMenuTextTests
         string summary = MainMenuUI.LevelSummary(Difficulty.Hard, Difficulty.Easy);
         StringAssert.Contains("2:00", summary);
         StringAssert.Contains("$75", summary);
-        StringAssert.Contains("3x faster", summary);
+        StringAssert.Contains("A new customer every 8s", summary);
         StringAssert.Contains("Up to 3 customers at once", summary);
     }
 }

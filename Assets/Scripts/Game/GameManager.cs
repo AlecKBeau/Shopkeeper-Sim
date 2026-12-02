@@ -86,6 +86,7 @@ public class GameManager : MonoBehaviour
         {
             spawner.SetSpawnRateMultiplier(difficulty.SpawnRateMultiplier);
             spawner.SetMaxCustomers(difficulty.MaxCustomers);
+            spawner.SetSpawnDelay(difficulty.SpawnDelaySeconds);
         }
         SetGameplayActive(true);
         RoundStarted?.Invoke();
