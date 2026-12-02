@@ -1,8 +1,8 @@
 using System;
 using NUnit.Framework;
 
-// Level settings: EASY = 3:00, over $50, normal pace, 1 customer at a time.
-// HARD = 2:00, over $75, customers 3x faster, up to 3 at once.
+// Level settings: EASY = 3:00, over $50, a customer every 5s, 1 customer at a time.
+// HARD = 2:00, over $75, a customer every 8s, up to 3 at once.
 // Run from Window > General > Test Runner > EditMode.
 public class DifficultyTests
 {
@@ -19,6 +19,9 @@ public class DifficultyTests
 
     [Test]
     public void Easy_HasNormalSpawnRate() => Assert.AreEqual(1f, Difficulty.Easy.SpawnRateMultiplier);
+
+    [Test]
+    public void Easy_SpawnsEveryFiveSeconds() => Assert.AreEqual(5f, Difficulty.Easy.SpawnDelaySeconds);
 
     // ---------- HARD ----------
 
@@ -37,6 +40,9 @@ public class DifficultyTests
     [Test]
     public void Hard_SpawnsThreeTimesAsFastAsEasy() =>
         Assert.AreEqual(3f, Difficulty.Hard.SpawnRateMultiplier / Difficulty.Easy.SpawnRateMultiplier);
+
+    [Test]
+    public void Hard_SpawnsEveryEightSeconds() => Assert.AreEqual(8f, Difficulty.Hard.SpawnDelaySeconds);
 
     [Test]
     public void Hard_NeedsMoreMoneyThanEasy() =>
@@ -128,4 +134,8 @@ public class DifficultyTests
     [TestCase(-1)]
     public void MaxCustomersMustBeAtLeastOne(int max) =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new Difficulty("BAD", 180f, 50, 20f, 1f, max));
+
+    [Test]
+    public void SpawnDelayCantBeNegative() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Difficulty("BAD", 180f, 50, 20f, 1f, 1, -1f));
 }

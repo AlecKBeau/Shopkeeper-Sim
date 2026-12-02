@@ -43,6 +43,7 @@ public class CustomerSpawner : MonoBehaviour
     private bool waitingOnServer;
     private float spawnRateMultiplier = 1f;
     private int maxCustomersOverride;
+    private float spawnDelayOverride;
 
     public int MaxCustomers
     {
@@ -60,6 +61,8 @@ public class CustomerSpawner : MonoBehaviour
     public void SetSpawnRateMultiplier(float multiplier) => spawnRateMultiplier = multiplier > 0f ? multiplier : 1f;
 
     public void SetMaxCustomers(int max) => maxCustomersOverride = Mathf.Max(0, max);
+
+    public void SetSpawnDelay(float seconds) => spawnDelayOverride = Mathf.Max(0f, seconds);
 
     public static float ScaleDelay(float delay, float multiplier) => multiplier > 0f ? delay / multiplier : delay;
 
@@ -204,7 +207,9 @@ public class CustomerSpawner : MonoBehaviour
     }
 
     private void ResetSpawnTimer() =>
-        spawnTimer = ScaleDelay(Random.Range(Level.minSpawnDelay, Level.maxSpawnDelay), spawnRateMultiplier);
+        spawnTimer = spawnDelayOverride > 0f
+            ? spawnDelayOverride
+            : ScaleDelay(Random.Range(Level.minSpawnDelay, Level.maxSpawnDelay), spawnRateMultiplier);
 
     private string PickCharacterId()
     {
