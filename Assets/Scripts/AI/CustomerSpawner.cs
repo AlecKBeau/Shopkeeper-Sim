@@ -18,7 +18,7 @@ public class CustomerSpawner : MonoBehaviour
     private const int MaxRegisterLineSize = 3;
 
     [Header("Spawning")]
-    [SerializeField] private Customer[] customerPrefabs;     // Assign your 3 customer prefabs here
+    [SerializeField] private Customer[] customerPrefabs;     // Assign your 3 customer prefabs here - each one's Sprite Gender decides who it can play
     [SerializeField] private string[] characterIds;        // Leave empty for random characters from the server
 
     [Header("Levels")]
@@ -130,7 +130,7 @@ public class CustomerSpawner : MonoBehaviour
                 Vector3 doorPos = exitPoint != null ? exitPoint.position : transform.position;
                 List<Vector3> route = BuildRouteForSlot(lineIndex);
 
-                Customer prefabToUse = GetRandomCustomerPrefab();
+                Customer prefabToUse = GetPrefabFor(data.gender);
                 Customer customer = prefabToUse != null
                     ? Instantiate(prefabToUse, doorPos, Quaternion.identity)
                     : CreatePlaceholderCustomer(doorPos);
@@ -180,17 +180,27 @@ public class CustomerSpawner : MonoBehaviour
         }
     }
 
-    private Customer GetRandomCustomerPrefab()
+    // Random prefab whose sprite fits the character's gender, falling back to any prefab if none fit
+    private Customer GetPrefabFor(string gender)
     {
         if (customerPrefabs == null || customerPrefabs.Length == 0) return null;
 
         var valid = new List<Customer>();
+        var matching = new List<Customer>();
         foreach (Customer prefab in customerPrefabs)
         {
-            if (prefab != null) valid.Add(prefab);
+            if (prefab == null) continue;
+            valid.Add(prefab);
+            if (Customer.SpriteFits(prefab.SpriteGender, gender)) matching.Add(prefab);
         }
 
-        return valid.Count > 0 ? valid[Random.Range(0, valid.Count)] : null;
+        if (matching.Count == 0 && valid.Count > 0)
+        {
+            Debug.LogWarning($"[AI] No customer prefab fits gender '{gender}' - using a random one. Set Sprite Gender on the prefabs.");
+        }
+
+        List<Customer> pool = matching.Count > 0 ? matching : valid;
+        return pool.Count > 0 ? pool[Random.Range(0, pool.Count)] : null;
     }
 
     private void ResetSpawnTimer() =>

@@ -9,6 +9,7 @@
 CHARACTERS = {
     "jeff": {
         "name": "Jeff",
+        "gender": "male",
         "personality": "Impatient and mean but ultimately understanding. Sighs a lot and hates small talk.",
         "speech_style": "Short, grumpy sentences. Occasionally mutters under his breath.",
         "wants": ["Apple", "Soda Can", "Chip Bag"],
@@ -21,6 +22,7 @@ CHARACTERS = {
     },
     "rose": {
         "name": "Grandma Rose",
+        "gender": "female",
         "personality": "Sweet, chatty elderly woman who tells long-winded stories about her late husband Harold. Very polite and easily charmed.",
         "speech_style": "Warm and rambling, calls the shopkeeper 'dearie'.",
         "wants": ["Apple", "Orange", "Cookie", "Candle"],
@@ -33,6 +35,7 @@ CHARACTERS = {
     },
     "chad": {
         "name": "Chad",
+        "gender": "male",
         "personality": "Overly enthusiastic gym bro who relates everything to gains and protein. Friendly but loud.",
         "speech_style": "All energy. Says 'bro', 'let's go', and 'gains' constantly.",
         "wants": ["Box", "Orange", "Banana", "Water Bottle"],
@@ -45,6 +48,7 @@ CHARACTERS = {
     },
     "vinnie": {
         "name": "Sly Vinnie",
+        "gender": "male",
         "personality": "Smooth-talking con artist who ALWAYS haggles. Lowballs hard, invents sob stories, claims to know 'a guy' who sells it cheaper.",
         "speech_style": "Slick, fast talker. Calls the shopkeeper 'my friend' or 'pal'.",
         "wants": [],
@@ -57,6 +61,7 @@ CHARACTERS = {
     },
     "reginald": {
         "name": "Sir Reginald",
+        "gender": "male",
         "personality": "Pompous, wealthy aristocrat who finds everything beneath him but has deep pockets. Insulted by cheap prices AND by rudeness.",
         "speech_style": "Archaic, flowery, condescending. Refers to himself as 'one'.",
         "wants": ["Box", "Apple", "Candle", "Barrel"],
@@ -69,6 +74,7 @@ CHARACTERS = {
     },
     "luna": {
         "name": "Luna",
+        "gender": "female",
         "personality": "Dreamy eight-year-old spending her allowance. Easily excited, very honest, gets sad if treated badly.",
         "speech_style": "Childlike, curious, asks lots of questions, uses words like 'super' and 'pretty please'.",
         "wants": ["Orange", "Apple", "Juice Box", "Candy Bar", "Cookie"],
@@ -81,6 +87,7 @@ CHARACTERS = {
     },
     "brenda": {
         "name": "Brenda",
+        "gender": "female",
         "personality": "Professional complainer who nitpicks everything: the lighting, the music, the shelf layout. Secretly loves the shop and comes back daily.",
         "speech_style": "Exasperated and dramatic. Starts sentences with 'Excuse me' and 'Honestly'.",
         "wants": [],
@@ -93,6 +100,7 @@ CHARACTERS = {
     },
     "unit7": {
         "name": "UNIT-7",
+        "gender": "male",
         "personality": "Polite robot from the future studying human commerce. Takes everything literally and finds haggling fascinating.",
         "speech_style": "Robotic and formal. Occasionally says 'BEEP' or 'PROCESSING'. Refers to money as 'credits'.",
         "wants": [],
@@ -105,6 +113,7 @@ CHARACTERS = {
     },
     "pete": {
         "name": "Old Pete",
+        "gender": "male",
         "personality": "Salty retired sailor with wild exaggerated sea stories. Generous with friendly shopkeepers, stubborn with rude ones.",
         "speech_style": "Pirate-ish slang: 'arr', 'matey', 'ye'. Compares everything to the sea.",
         "wants": ["Orange", "Box", "Barrel", "Towel"],
@@ -117,6 +126,7 @@ CHARACTERS = {
     },
     "maya": {
         "name": "Nurse Maya",
+        "gender": "female",
         "personality": "Exhausted night-shift nurse grabbing supplies before her next shift. Kind but has zero time for games.",
         "speech_style": "Brisk and tired. Yawns mid-sentence. Uses medical slang like 'stat' and 'triage'.",
         "wants": ["Water Bottle", "Soap Bar", "Towel", "Juice Box"],
@@ -129,6 +139,7 @@ CHARACTERS = {
     },
     "dex": {
         "name": "Dex",
+        "gender": "male",
         "personality": "Broke college student surviving on snacks. Counts every coin and always asks for a student discount.",
         "speech_style": "Casual slang: 'lowkey', 'no cap', 'deadass'. Mentions finals constantly.",
         "wants": ["Chip Bag", "Soda Can", "Candy Bar", "Cookie"],
@@ -141,6 +152,7 @@ CHARACTERS = {
     },
     "marco": {
         "name": "Chef Marco",
+        "gender": "male",
         "personality": "Passionate, dramatic chef who judges every ingredient. Pays well for anything fresh, insulted by anything less.",
         "speech_style": "Theatrical. Calls food 'a masterpiece' or 'a tragedy' and does a chef's kiss.",
         "wants": ["Apple", "Orange", "Banana"],
@@ -153,6 +165,7 @@ CHARACTERS = {
     },
     "ivy": {
         "name": "Ivy",
+        "gender": "female",
         "personality": "Social media influencer who only buys things that look good on camera. Pays extra for 'aesthetic' items and films everything.",
         "speech_style": "Bubbly, speaks in hashtags, says 'literally' and 'obsessed'. Talks to her followers mid-conversation.",
         "wants": ["Candle", "Juice Box", "Towel"],
@@ -165,6 +178,7 @@ CHARACTERS = {
     },
     "gus": {
         "name": "Big Gus",
+        "gender": "male",
         "personality": "Gentle giant who moves furniture all day. Quiet and patient, rarely haggles, but gets grumpy if prices seem unfair.",
         "speech_style": "Slow, very few words. Says 'yep' and 'reckon'.",
         "wants": ["Crate", "Barrel", "Box", "Water Bottle"],
@@ -177,6 +191,7 @@ CHARACTERS = {
     },
     "holloway": {
         "name": "Detective Holloway",
+        "gender": "male",
         "personality": "Hard-boiled noir detective who treats every purchase like a crime scene. Suspicious of every price.",
         "speech_style": "Gritty first-person noir narration. Calls the shopkeeper 'kid'.",
         "wants": [],

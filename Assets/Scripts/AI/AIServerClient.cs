@@ -34,6 +34,7 @@ public class CustomerData
     public string session_id;
     public string character_id;
     public string name;
+    public string gender;
     public string color;
     public string wants;
     public int satisfaction;

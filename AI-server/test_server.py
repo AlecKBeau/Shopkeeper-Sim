@@ -66,6 +66,18 @@ def test_characters_are_complete():
         wanted |= set(c["wants"])
     assert wanted == unity_items  # every item is someone's favourite
 
+def test_characters_have_a_gender():
+    for cid, c in server.CHARACTERS.items():
+        assert c.get("gender") in ("male", "female", "any"), cid
+
+def test_spawn_sends_gender():
+    assert spawn("jeff")["gender"] == "male"
+    assert spawn("rose")["gender"] == "female"
+
+
+def test_characters_list_includes_gender():
+    assert all(c["gender"] for c in client.get("/characters").json())
+
 
 def test_spawn_requests_item_the_shop_sells():
     data = spawn("jeff")

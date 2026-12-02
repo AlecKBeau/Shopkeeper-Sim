@@ -214,3 +214,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   moveSpeed: 2
   speechLabel: {fileID: 0}
+  spriteGender: 2
