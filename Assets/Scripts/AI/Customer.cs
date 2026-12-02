@@ -6,11 +6,14 @@ using TMPro;
 public class Customer : MonoBehaviour, IInteractable
 {
     private enum State { WalkingIn, Waiting, WalkingOut }
+    public enum Gender { Any, Male, Female }
 
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private TextMeshPro speechLabel;
+    [SerializeField] private Gender spriteGender = Gender.Any; // Which characters this sprite can play
 
     public CustomerData Data { get; private set; }
+    public Gender SpriteGender => spriteGender;
     public bool IsLeaving => state == State.WalkingOut;
     public bool CanServe => state == State.Waiting;
     public int LastOfferId { get; set; }
@@ -66,6 +69,13 @@ public class Customer : MonoBehaviour, IInteractable
             state = State.WalkingIn;
         }
     }
+
+    // True when this kind of sprite can play a character - "any" (or a blank gender from an older server) fits everything
+    public static bool SpriteFits(Gender sprite, string characterGender) =>
+        sprite == Gender.Any
+        || string.IsNullOrEmpty(characterGender)
+        || characterGender.Equals("any", System.StringComparison.OrdinalIgnoreCase)
+        || characterGender.Equals(sprite.ToString(), System.StringComparison.OrdinalIgnoreCase);
 
     // Holding an item opens the price picker, empty hands just repeat the request
     public void Interact(PlayerHands playerHands)
