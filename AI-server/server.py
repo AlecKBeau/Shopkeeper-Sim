@@ -169,6 +169,7 @@ def public_state(customer):
         "session_id": customer["session_id"],
         "character_id": customer["character_id"],
         "name": c["name"],
+        "gender": c["gender"],
         "color": c["color"],
         "wants": customer["wants"],
         "satisfaction": customer["satisfaction"],
@@ -190,7 +191,7 @@ def health():
 
 @app.get("/characters")
 def list_characters():
-    return [{"id": cid, "name": c["name"], "personality": c["personality"], "color": c["color"]}
+    return [{"id": cid, "name": c["name"], "gender": c["gender"],"personality": c["personality"], "color": c["color"]}
             for cid, c in CHARACTERS.items()]
 
 
